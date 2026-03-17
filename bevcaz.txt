@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Global Pleasure Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="age-box">
+
+<h1>Adults Only Store</h1>
+<p>You must be 18+ to enter</p>
+
+<button onclick="enterStore()">Enter Store</button>
+
+</div>
+
+<script>
+function enterStore(){
+window.location="store.html"
+}
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+<h2>Global Pleasure Store</h2>
+
+<div class="cart">
+
+Cart: <span id="cart-count">0</span>
+
+<a href="checkout.html">Checkout</a>
+
+</div>
+
+</header>
+
+<div id="products" class="products"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Checkout</h2>
+
+<form>
+
+<input placeholder="Full Name" required>
+
+<input placeholder="Email" required>
+
+<input placeholder="Shipping Address" required>
+
+<select>
+
+<option>Credit Card</option>
+<option>Crypto</option>
+<option>Bank Transfer</option>
+
+</select>
+
+<button>Place Order</button>
+
+</form>
+
+</body>
+</html>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#111;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.product{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+button{
+background:#ff2e63;
+border:none;
+color:white;
+padding:10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.age-box{
+text-align:center;
+margin-top:150px;
+}
+
+let cart = 0
+
+fetch("products.json")
+.then(res => res.json())
+.then(data => {
+
+let container = document.getElementById("products")
+
+data.forEach(p => {
+
+container.innerHTML += `
+
+<div class="product">
+
+<img src="${p.image}" width="200">
+
+<h3>${p.name}</h3>
+
+<p>$${p.price}</p>
+
+<button onclick="addCart()">Add to Cart</button>
+
+</div>
+
+`
+
+})
+
+})
+
+function addCart(){
+
+cart++
+
+document.getElementById("cart-count").innerText = cart
+
+}
+
+[
+{
+"name":"Personal Massager",
+"price":39,
+"image":"https://via.placeholder.com/200"
+},
+
+{
+"name":"Couples Toy",
+"price":49,
+"image":"https://via.placeholder.com/200"
+},
+
+{
+"name":"Body Safe Lubricant",
+"price":15,
+"image":"https://via.placeholder.com/200"
+},
+
+{
+"name":"Rechargeable Massager",
+"price":59,
+"image":"https://via.placeholder.com/200"
+}
+]
